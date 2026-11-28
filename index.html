@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamScape — Curated Travel Escapes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #faf9f6;
+      color: #243a4a;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      height: 82px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #faf9f6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #7cabb7;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 13px;
+      color: #667782;
+    }
+
+    .nav-links a {
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: #6196a5;
+    }
+
+    .nav-button {
+      border: 1px solid #b8cbd0;
+      padding: 11px 23px;
+      border-radius: 30px;
+      color: #243a4a;
+      transition: .3s;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .nav-button:hover {
+      background: #243a4a;
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 600px;
+      padding: 70px 8%;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .eyebrow {
+      color: #83aeb8;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(46px, 5.5vw, 76px);
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: #83aeb8;
+      font-style: italic;
+    }
+
+    .hero-description {
+      color: #78858c;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 410px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .primary-button {
+      background: #243a4a;
+      color: white;
+      padding: 15px 27px;
+      border-radius: 30px;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .primary-button:hover {
+      background: #547e8a;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      background: transparent;
+      color: #243a4a;
+      padding: 13px 10px;
+      font-size: 12px;
+    }
+
+    .hero-image {
+      height: 470px;
+      border-radius: 180px 180px 18px 18px;
+      background-image: url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=85');
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 55%, rgba(0,0,0,.35));
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 28px;
+      left: 30px;
+      color: white;
+      z-index: 2;
+    }
+
+    .image-label small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .image-label h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    /* INTRO */
+
+    .intro {
+      text-align: center;
+      padding: 100px 20px 70px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 47px);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      color: #829097;
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    /* DESTINATIONS */
+
+    .destinations {
+      padding: 65px 8% 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      color: #89959a;
+      font-size: 12px;
+      margin-top: 9px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid #e0e6e4;
+      background: #fff;
+      border-radius: 30px;
+      outline: none;
+      color: #243a4a;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .search-box input:focus {
+      border-color: #83aeb8;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-button {
+      padding: 10px 20px;
+      border: 1px solid #e0e6e4;
+      background: transparent;
+      color: #718087;
+      border-radius: 25px;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+      background: #243a4a;
+      border-color: #243a4a;
+      color: white;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .destination-card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      transition: .35s;
+      border: 1px solid #f0f0ed;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(36,58,74,.09);
+    }
+
+    .card-image {
+      height: 245px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .destination-card:hover .card-image img {
+      transform: scale(1.06);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: rgba(250,249,246,.94);
+      color: #547e8a;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-content {
+      padding: 19px;
+    }
+
+    .card-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-content p {
+      color: #89959a;
+      font-size: 11px;
+      line-height: 1.7;
+      min-height: 38px;
+    }
+
+    .card-link {
+      margin-top: 19px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #547e8a;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card-link span:last-child {
+      font-size: 18px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 50px;
+      color: #89959a;
+      font-size: 14px;
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+      padding: 100px 8%;
+      background: #f1f5f4;
+      text-align: center;
+    }
+
+    .philosophy h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 5vw, 55px);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .philosophy p {
+      color: #78858c;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 580px;
+      margin: auto;
+    }
+
+    .philosophy-decoration {
+      color: #83aeb8;
+      font-family: 'Playfair Display', serif;
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    /* CALCULATOR */
+
+    .calculator-section {
+      padding: 95px 8%;
+      background: #f4f7f6;
+    }
+
+    .calculator-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .calculator-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 43px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .calculator-heading p {
+      font-size: 12px;
+      color: #89959a;
+    }
+
+    .calculator-wrapper {
+      max-width: 1040px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .calculator-controls {
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+    }
+
+    .control-group {
+      margin-bottom: 28px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 13px;
+    }
+
+    .calculator-controls select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e0e6e4;
+      border-radius: 8px;
+      background: white;
+      color: #243a4a;
+      outline: none;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .range-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .range-info span:last-child {
+      color: #6196a5;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #6196a5;
+      cursor: pointer;
+    }
+
+    .comfort-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comfort-pill {
+      padding: 10px 16px;
+      border: 1px solid #e0e6e4;
+      background: white;
+      color: #78858c;
+      border-radius: 25px;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .comfort-pill.active {
+      background: #eaf2f1;
+      color: #365b68;
+      border-color: #83aeb8;
+    }
+
+    .flight-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #667782;
+      cursor: pointer;
+    }
+
+    .flight-option input {
+      accent-color: #6196a5;
+      width: 15px;
+      height: 15px;
+    }
+
+    .calculator-summary {
+      background: #243a4a;
+      color: white;
+      border-radius: 15px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-eyebrow {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #a7c4c9;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .calculator-summary h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      font-size: 11px;
+      color: #c4d0d2;
+    }
+
+    .cost-row strong {
+      color: white;
+      font-weight: 500;
+    }
+
+    .total-row {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+
+    .total-row p {
+      color: #a7c4c9;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .total-row h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 400;
+    }
+
+    .per-person {
+      color: #c4d0d2;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .summary-note {
+      color: #9aafb4;
+      font-size: 9px;
+      line-height: 1.7;
+      margin-top: 25px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 43px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 600px;
+      margin: auto;
+      color: #829097;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #243a4a;
+      color: white;
+      padding: 45px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    footer .logo {
+      color: white;
+    }
+
+    footer p {
+      color: #b7c5c8;
+      font-size: 11px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      font-size: 11px;
+      color: #c4d0d2;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        height: 380px;
+      }
+
+      .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .calculator-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        height: auto;
+        min-height: 75px;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero {
+        padding: 50px 6%;
+      }
+
+      .hero-image {
+        height: 320px;
+      }
+
+      .destinations {
+        padding: 55px 6%;
+      }
+
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .calculator-section {
+        padding: 70px 6%;
+      }
+
+      .calculator-controls,
+      .calculator-summary {
+        padding: 25px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+    <a href="#" class="logo">Dream<span>Scape</span></a>
+
+    <div class="nav-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#about">About</a>
+    </div>
+
+    <a href="#destinations" class="nav-button">Explore Now</a>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Discover your next journey</div>
+
+      <h1>Find your next <span>quiet escape.</span></h1>
+
+      <p class="hero-description">
+        Discover extraordinary places, explore beautiful destinations
+        and plan the journey of your dreams. The world is waiting for you.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#destinations" class="primary-button">Explore Destinations</a>
+        <a href="#philosophy" class="secondary-button">Discover our philosophy →</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="image-label">
+        <small>FEATURED ESCAPE</small>
+        <h3>Northern Lights, Iceland</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+
+  <section class="intro" id="philosophy">
+    <div class="eyebrow">A different way to travel</div>
+    <h2>Travel slowly, feel deeply.</h2>
+    <p>
+      Some places stay with you forever. Discover destinations that inspire
+      you to slow down, explore more and experience the world differently.
+    </p>
+  </section>
+
+  <!-- DESTINATIONS -->
+
+  <section class="destinations" id="destinations">
+
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Curated for your dreams</div>
+        <h2>Explore the world</h2>
+        <p>Find the destination that speaks to your soul.</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search country or vibe..."
+      >
+    </div>
+
+    <div class="filters">
+      <button class="filter-button active" data-filter="all">All</button>
+      <button class="filter-button" data-filter="nature">Nature</button>
+      <button class="filter-button" data-filter="culture">Culture</button>
+      <button class="filter-button" data-filter="tropical">Tropical</button>
+      <button class="filter-button" data-filter="europe">Europe</button>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid">
+
+      <article class="destination-card" data-category="culture" data-name="japan">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800" alt="Japan" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Culture</span>
+        </div>
+        <div class="card-content">
+          <h3>Japan</h3>
+          <p>Ancient traditions, peaceful temples and vibrant modern cities.</p>
+          <div class="card-link" onclick="openCalculator('Japan')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="nature europe" data-name="ireland">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?w=800" alt="Ireland" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Nature · Europe</span>
+        </div>
+        <div class="card-content">
+          <h3>Ireland</h3>
+          <p>Emerald landscapes, dramatic cliffs and charming little towns.</p>
+          <div class="card-link" onclick="openCalculator('Ireland')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="tropical" data-name="thailand">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?w=800" alt="Thailand" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Tropical</span>
+        </div>
+        <div class="card-content">
+          <h3>Thailand</h3>
+          <p>Beautiful beaches, tropical islands and unforgettable sunsets.</p>
+          <div class="card-link" onclick="openCalculator('Thailand')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="nature europe" data-name="iceland">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=800" alt="Iceland" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Nature · Europe</span>
+        </div>
+        <div class="card-content">
+          <h3>Iceland</h3>
+          <p>Waterfalls, glaciers, black sand beaches and wild landscapes.</p>
+          <div class="card-link" onclick="openCalculator('Iceland')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="tropical" data-name="indonesia">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Indonesia" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Tropical</span>
+        </div>
+        <div class="card-content">
+          <h3>Indonesia</h3>
+          <p>Magical islands, green rice terraces and tropical nature.</p>
+          <div class="card-link" onclick="openCalculator('Indonesia')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="culture" data-name="china">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800" alt="China" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Culture</span>
+        </div>
+        <div class="card-content">
+          <h3>China</h3>
+          <p>Ancient architecture, fascinating history and spectacular scenery.</p>
+          <div class="card-link" onclick="openCalculator('China')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="culture europe" data-name="italy">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800" alt="Italy" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Culture · Europe</span>
+        </div>
+        <div class="card-content">
+          <h3>Italy</h3>
+          <p>Romantic streets, historic cities and unforgettable cuisine.</p>
+          <div class="card-link" onclick="openCalculator('Italy')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="nature europe" data-name="switzerland">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=800" alt="Switzerland" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Nature · Europe</span>
+        </div>
+        <div class="card-content">
+          <h3>Switzerland</h3>
+          <p>Majestic mountains, crystal-clear lakes and alpine villages.</p>
+          <div class="card-link" onclick="openCalculator('Switzerland')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="destination-card" data-category="culture europe" data-name="france">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="France" onerror="this.style.background='#dce7e4'">
+          <span class="card-tag">Culture · Europe</span>
+        </div>
+        <div class="card-content">
+          <h3>France</h3>
+          <p>Art, architecture, beautiful streets and timeless elegance.</p>
+          <div class="card-link" onclick="openCalculator('France')">
+            <span>Calculate Budget</span><span>→</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      No destinations found. Try another search.
+    </div>
+
+  </section>
+
+  <!-- PHILOSOPHY -->
+
+  <section class="philosophy">
+    <div class="philosophy-decoration">✳</div>
+    <div class="eyebrow">Our philosophy</div>
+    <h2>Collect moments, not things.</h2>
+    <p>
+      Travel is more than visiting new places. It is about discovering new
+      perspectives, finding inspiration in unfamiliar streets and creating
+      memories that become part of who we are.
+    </p>
+  </section>
+
+  <!-- CALCULATOR -->
+
+  <section class="calculator-section" id="calculator">
+
+    <div class="calculator-heading">
+      <div class="eyebrow">Plan your adventure</div>
+      <h2>Dream it. Plan it.</h2>
+      <p>Estimate your travel budget and start planning your next escape.</p>
+    </div>
+
+    <div class="calculator-wrapper">
+
+      <div class="calculator-controls">
+
+        <div class="control-group">
+          <label for="calcDestination">Destination</label>
+          <select id="calcDestination">
+            <option value="Thailand">Thailand</option>
+            <option value="Indonesia">Indonesia</option>
+            <option value="China">China</option>
+            <option value="Japan">Japan</option>
+            <option value="Italy">Italy</option>
+            <option value="Ireland">Ireland</option>
+            <option value="France">France</option>
+            <option value="Iceland" selected>Iceland</option>
+            <option value="Switzerland">Switzerland</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="range-info">
+            <label for="calcDays">Duration</label>
+            <span id="daysDisplay">7 days</span>
+          </div>
+          <input type="range" id="calcDays" min="3" max="30" value="7">
+        </div>
+
+        <div class="control-group">
+          <div class="range-info">
+            <label for="calcTravelers">Travelers</label>
+            <span id="travelersDisplay">2 people</span>
+          </div>
+          <input type="range" id="calcTravelers" min="1" max="8" value="2">
+        </div>
+
+        <div class="control-group">
+          <label>Travel style</label>
+          <div class="comfort-pills" id="comfortPills">
+            <button class="comfort-pill" data-level="budget">Budget</button>
+            <button class="comfort-pill active" data-level="comfort">Comfort</button>
+            <button class="comfort-pill" data-level="luxury">Luxury</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="flight-option">
+            <input type="checkbox" id="includeFlights" checked>
+            Include estimated flights
+          </label>
+        </div>
+
+      </div>
+
+      <div class="calculator-summary">
+
+        <div class="summary-eyebrow">Your travel estimate</div>
+        <h3 id="summaryTitle">Iceland Escape</h3>
+
+        <div class="cost-row" id="flightRow">
+          <span>Flights</span>
+          <strong id="costFlights">$1,500</strong>
+        </div>
+
+        <div class="cost-row">
+          <span>Accommodation</span>
+          <strong id="costStay">$1,386</strong>
+        </div>
+
+        <div class="cost-row">
+          <span>Food & dining</span>
+          <strong id="costFood">$924</strong>
+        </div>
+
+        <div class="cost-row">
+          <span>Activities & transport</span>
+          <strong id="costActivities">$770</strong>
+        </div>
+
+        <div class="total-row">
+          <p>ESTIMATED TOTAL</p>
+          <h2 id="costTotal">$4,580</h2>
+          <div class="per-person" id="perPersonSub">
+            $2,290 per traveler
+          </div>
+        </div>
+
+        <p class="summary-note">
+          These are approximate planning estimates in USD, not live travel
+          prices. Actual costs depend on dates, bookings and travel choices.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+    <div class="eyebrow">A little about us</div>
+    <h2>The world is waiting for you.</h2>
+    <p>
+      DreamScape is a space for curious minds and passionate travelers.
+      Whether you dream of exploring Iceland's wild landscapes, discovering
+      Japan's culture or relaxing on tropical beaches, your next adventure
+      starts here.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <a href="#" class="logo">Dream<span>Scape</span></a>
+
+    <p>© 2026 DreamScape. Made for dreamers.</p>
+
+    <div class="footer-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#calculator">Calculator</a>
+    </div>
+  </footer>
+
+  <script>
+    // DESTINATION FILTERS AND SEARCH
+
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const cards = document.querySelectorAll('.destination-card');
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentFilter = 'all';
+
+    function filterDestinations() {
+      const searchValue = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = card.dataset.category.split(' ');
+        const name = card.dataset.name;
+
+        const matchesFilter =
+          currentFilter === 'all' || categories.includes(currentFilter);
+
+        const matchesSearch = name.includes(searchValue);
+
+        if (matchesFilter && matchesSearch) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        currentFilter = button.dataset.filter;
+        filterDestinations();
+      });
+    });
+
+    searchInput.addEventListener('input', filterDestinations);
+
+
+    // BUDGET CALCULATOR
+
+    const destinationSelect = document.getElementById('calcDestination');
+    const daysInput = document.getElementById('calcDays');
+    const travelersInput = document.getElementById('calcTravelers');
+    const flightsCheckbox = document.getElementById('includeFlights');
+
+    const daysDisplay = document.getElementById('daysDisplay');
+    const travelersDisplay = document.getElementById('travelersDisplay');
+
+    const summaryTitle = document.getElementById('summaryTitle');
+    const costFlights = document.getElementById('costFlights');
+    const costStay = document.getElementById('costStay');
+    const costFood = document.getElementById('costFood');
+    const costActivities = document.getElementById('costActivities');
+    const costTotal = document.getElementById('costTotal');
+    const perPersonSub = document.getElementById('perPersonSub');
+    const flightRow = document.getElementById('flightRow');
+
+    const destinationPrices = {
+      Thailand:  { flight: 650,  stay: 55,  food: 25, activities: 22 },
+      Indonesia: { flight: 750,  stay: 50,  food: 22, activities: 25 },
+      China:     { flight: 700,  stay: 65,  food: 30, activities: 28 },
+      Japan:     { flight: 850,  stay: 100, food: 45, activities: 40 },
+      Italy:     { flight: 500,  stay: 110, food: 50, activities: 45 },
+      Ireland:   { flight: 550,  stay: 120, food: 48, activities: 50 },
+      France:    { flight: 500,  stay: 115, food: 50, activities: 45 },
+      Iceland:   { flight: 750,  stay: 140, food: 55, activities: 65 },
+      Switzerland: { flight: 600, stay: 160, food: 65, activities: 70 }
+    };
+
+    const comfortMultipliers = {
+      budget: 0.7,
+      comfort: 1,
+      luxury: 1.8
+    };
+
+    let currentComfort = 'comfort';
+
+    function formatMoney(amount) {
+      return '$' + Math.round(amount).toLocaleString('en-US');
+    }
+
+    function updateCalculator() {
+      const destination = destinationSelect.value;
+      const days = Number(daysInput.value);
+      const travelers = Number(travelersInput.value);
+
+      const prices = destinationPrices[destination];
+      const multiplier = comfortMultipliers[currentComfort];
+
+      daysDisplay.textContent = days + (days === 1 ? ' day' : ' days');
+      travelersDisplay.textContent =
+        travelers + (travelers === 1 ? ' person' : ' people');
+
+      const flightCost = flightsCheckbox.checked
+        ? prices.flight * travelers
+        : 0;
+
+      const stayCost = prices.stay * days * travelers * multiplier;
+      const foodCost = prices.food * days * travelers * multiplier;
+      const activitiesCost = prices.activities * days * travelers * multiplier;
+
+      const total = flightCost + stayCost + foodCost + activitiesCost;
+
+      summaryTitle.textContent = destination + ' Escape';
+
+      costFlights.textContent = formatMoney(flightCost);
+      costStay.textContent = formatMoney(stayCost);
+      costFood.textContent = formatMoney(foodCost);
+      costActivities.textContent = formatMoney(activitiesCost);
+      costTotal.textContent = formatMoney(total);
+
+      perPersonSub.textContent =
+        formatMoney(total / travelers) + ' per traveler';
+
+      flightRow.style.display = flightsCheckbox.checked ? 'flex' : 'none';
+    }
+
+    [destinationSelect, daysInput, travelersInput, flightsCheckbox]
+      .forEach(element => {
+        element.addEventListener('input', updateCalculator);
+        element.addEventListener('change', updateCalculator);
+      });
+
+    document.querySelectorAll('.comfort-pill').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.comfort-pill')
+          .forEach(btn => btn.classList.remove('active'));
+
+        button.classList.add('active');
+        currentComfort = button.dataset.level;
+
+        updateCalculator();
+      });
+    });
+
+
+    // OPEN CALCULATOR FROM DESTINATION CARD
+
+    function openCalculator(destination) {
+      destinationSelect.value = destination;
+
+      updateCalculator();
+
+      document.getElementById('calculator').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    // INITIAL CALCULATION
+
+    updateCalculator();
+  </script>
+
+</body>
+</html>
